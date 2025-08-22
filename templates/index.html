@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>GiftShop</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <h1>🎁 Welcome to GiftShop 🎁</h1>
+    <ul>
+        {% for p in products %}
+        <li>
+            <a href="{{ url_for('product', product_id=p.id) }}">{{ p.name }}</a> - ₹{{ p.price }}
+            <a href="{{ url_for('add_to_cart', product_id=p.id) }}">[Add to Cart]</a>
+        </li>
+        {% endfor %}
+    </ul>
+    <a href="{{ url_for('cart_view') }}">🛒 View Cart</a>
+</body>
+</html>

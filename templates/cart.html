@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html>
+<head><title>Your Cart</title></head>
+<body>
+    <h2>🛒 Your Cart</h2>
+    <ul>
+        {% for item in cart %}
+        <li>{{ item.name }} - ₹{{ item.price }}</li>
+        {% endfor %}
+    </ul>
+    <p><b>Total: ₹{{ total }}</b></p>
+    <a href="{{ url_for('checkout') }}">Proceed to Checkout</a>
+    <br><a href="{{ url_for('index') }}">Continue Shopping</a>
+</body>
+</html>
